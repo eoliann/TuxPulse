@@ -2,16 +2,23 @@ name: Downloads chart
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: '7 * * * *'
   release:
     types: [published, deleted]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/downloads-chart.yml']
 
 permissions:
   contents: write
 
 jobs:
   chart:
+    concurrency:
+      group: downloads-chart-data
+      cancel-in-progress: false
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - name: Update downloads history and charts (branch downloads-data)
